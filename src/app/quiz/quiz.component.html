@@ -1,0 +1,47 @@
+<ng-container>
+  <div class=" card mt-5">
+    <div class="title text-center">
+      QUI - BTG
+    </div>
+
+    <div class="p-5" *ngIf="currentStep < question.length; else result">
+      <form [formGroup]="userForm">
+
+        <!-- mostra apenas a pergunta atual -->
+        <div class="question">
+          {{ question[currentStep].question }}
+        </div>
+
+        <!-- opções da pergunta atual -->
+        <div *ngFor="let option of question[currentStep].options; let i = index" class="teste">
+          <input
+            type="radio"
+            [id]="'option' + i"
+            [value]="option"
+            formControlName="anserwes"
+            name="anserwes"
+          >
+          <label class="ps-2" [for]="'option' + i">{{ option }}</label>
+        </div>
+        <div class="alert alert-warning mt-3" role="alert" *ngIf="anserwesRequire">
+          Selecione alguma resposta
+        </div>
+
+        <div class="btns d-flex justify-content-center align-items-center pt-3">
+          <button type="button" class="btn btn-secondary" (click)="back()" [disabled]="currentStep === 0">Voltar</button>
+          <button type="button" class="btn btn-primary" (click)="next()" [ngClass]="{ 'result': currentStep > 0 }"> {{ currentStep > 0 ? 'ver resultado':'Próximo'}}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #result>
+  <div class="text-center p-4 ">
+    <h2>Parabéns!!!</h2>
+    <p class="m-0 p-0">
+      Você acertou {{ calculateScore() }}%
+    </p>
+    <button type="button" class="btn btn-primary mt-4" (click)="restart()">Refazer o quiz</button>
+  </div>
+</ng-template>
